@@ -15,7 +15,7 @@ def generate_launch_description():
     )
     
     #通过文件路径,获取内容,并转换成参数值对象,以供传入 robot_state_publisher
-    substitutions_command_result = launch.substitutions.Command(['cat ',
+    substitutions_command_result = launch.substitutions.Command(['xacro ',
         launch.substitutions.LaunchConfiguration('model')])
     robot_description_value = launch_ros.parameter_descriptions.ParameterValue(
         substitutions_command_result,value_type=str
@@ -33,7 +33,7 @@ def generate_launch_description():
     action_rviz_node = launch_ros.actions.Node(
         package='rviz2',
         executable='rviz2',
-        arguments=[' -d',default_rviz_config_path] #在命令行后面加东西
+        arguments=['-d',default_rviz_config_path] #在命令行后面加东西
     )
     return launch.LaunchDescription(
         [
